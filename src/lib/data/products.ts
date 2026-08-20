@@ -1,0 +1,68 @@
+import { Product } from '../../types';
+
+export const mockProducts: Product[] = [
+  {
+    id: 'prod_1',
+    name: 'Premium Chicken & Rice Kibble',
+    description: 'High-protein daily nutrition formula specially crafted for active adult dogs. Made with real Canadian chicken.',
+    price: 6499, // $64.99
+    imageUrl: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&q=80&w=800',
+    category: 'Food',
+    speciesTarget: ['Dog'],
+    ingredients: ['Chicken', 'Grain'],
+    weightInKg: 12,
+  },
+  {
+    id: 'prod_2',
+    name: 'Grain-Free Pacific Salmon Feast',
+    description: 'Sensitive stomach formula made with wild-caught salmon. Zero poultry or grains.',
+    price: 7299,
+    imageUrl: 'https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?auto=format&fit=crop&q=80&w=800',
+    category: 'Food',
+    speciesTarget: ['Dog', 'Cat'],
+    ingredients: ['Fish'],
+    weightInKg: 8,
+  },
+  {
+    id: 'prod_3',
+    name: 'Farm-Fresh Beef Jerky Chews',
+    description: '100% natural dried beef treats. Perfect for training or rewarding good behavior.',
+    price: 1850,
+    imageUrl: 'https://images.unsplash.com/photo-1623341214825-9f4f963727da?auto=format&fit=crop&q=80&w=800',
+    category: 'Treats',
+    speciesTarget: ['Dog'],
+    ingredients: ['Beef'],
+    weightInKg: 0.5,
+  },
+  {
+    id: 'prod_4',
+    name: 'Dairy-Free Cat Milk Alternative',
+    description: 'A safe, lactose-free milk alternative enriched with taurine for your feline friend.',
+    price: 899,
+    imageUrl: 'https://images.unsplash.com/photo-1574226516831-e1dff420e562?auto=format&fit=crop&q=80&w=800',
+    category: 'Treats',
+    speciesTarget: ['Cat'],
+    ingredients: ['Soy'],
+    weightInKg: 0.2,
+  },
+  {
+    id: 'prod_5',
+    name: 'Indestructible Rubber Chew Toy',
+    description: 'Built for aggressive chewers. Non-toxic, BPA-free rubber construction.',
+    price: 2200,
+    imageUrl: 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&q=80&w=800',
+    category: 'Toys',
+    speciesTarget: ['Dog'],
+    weightInKg: 0.4,
+  },
+  {
+    id: 'prod_6',
+    name: 'Feather Wand Teaser',
+    description: 'Interactive toy designed to stimulate your cat\'s natural hunting instincts.',
+    price: 1250,
+    imageUrl: 'https://images.unsplash.com/photo-1545642412-ea79815fb728?auto=format&fit=crop&q=80&w=800',
+    category: 'Toys',
+    speciesTarget: ['Cat'],
+    weightInKg: 0.1,
+  }
+];
