@@ -7,6 +7,7 @@ import { getUserPets } from '../lib/api/pets';
 import { grantAdminAccess } from '../lib/api/admin';
 import PetForm from '../components/pets/PetForm';
 import PetCard from '../components/pets/PetCard';
+import { useTranslation } from '../lib/useTranslation';
 
 export default function Dashboard() {
   const { user, role, isLoading: isAuthLoading, setRole } = useAuthStore();
@@ -15,6 +16,8 @@ export default function Dashboard() {
   const [showForm, setShowForm] = useState(false);
   const [isGrantingAdmin, setIsGrantingAdmin] = useState(false);
   const navigate = useNavigate();
+  const { t } = useTranslation();
+  const d = t.dashboard;
 
   useEffect(() => {
     if (user) {
@@ -52,10 +55,7 @@ export default function Dashboard() {
     try {
       await grantAdminAccess(user.uid);
       setRole('ADMIN');
-      // Adding a small delay for Firestore to sync
-      setTimeout(() => {
-        navigate('/admin');
-      }, 500);
+      setTimeout(() => { navigate('/admin'); }, 500);
     } catch (err) {
       console.error(err);
       alert('Failed to grant admin access.');
@@ -65,68 +65,63 @@ export default function Dashboard() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-8">
-      
-      {/* TEMPORARY DEV TOOL FOR PORTFOLIO DEMO */}
+
+      {/* TEMPORARY DEV TOOL */}
       {role !== 'ADMIN' && (
-        <div className="bg-slate-900 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-white shadow-lg">
+        <div className="bg-slate-900 dark:bg-slate-800 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-white shadow-lg border border-slate-700">
           <div className="flex items-center gap-3">
             <ShieldAlert className="h-6 w-6 text-yellow-400" />
             <div>
-              <p className="font-bold text-sm">Developer Portfolio Tool</p>
-              <p className="text-xs text-slate-300">Grant this account Store Admin privileges to test Phase 6 (Admin Dashboard).</p>
+              <p className="font-bold text-sm">{d.devTool}</p>
+              <p className="text-xs text-slate-300">{d.devToolDesc}</p>
             </div>
           </div>
-          <button 
+          <button
             onClick={handleGrantAdmin}
             disabled={isGrantingAdmin}
             className="bg-white text-slate-900 px-4 py-2 rounded-md text-sm font-bold hover:bg-slate-100 transition-colors whitespace-nowrap"
           >
-            {isGrantingAdmin ? 'Granting...' : 'Make Me Admin'}
+            {isGrantingAdmin ? d.granting : d.makeAdmin}
           </button>
         </div>
       )}
 
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Your Pawsport</h1>
-          <p className="text-slate-600 mt-2">Manage your pets' profiles, allergies, and specific needs.</p>
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight">{d.title}</h1>
+          <p className="text-slate-600 dark:text-slate-400 mt-2">{d.subtitle}</p>
         </div>
         {!showForm && pets.length > 0 && (
-          <button 
+          <button
             onClick={() => setShowForm(true)}
             className="inline-flex items-center gap-2 bg-green-600 text-white px-4 py-2.5 rounded-md font-medium hover:bg-green-700 transition-colors"
           >
             <PlusCircle className="h-5 w-5" />
-            Add Another Pet
+            {d.addAnotherPet}
           </button>
         )}
       </div>
 
       {showForm ? (
         <div className="max-w-3xl mx-auto">
-          <PetForm 
-            onSuccess={handlePetAdded} 
-            onCancel={() => setShowForm(false)} 
-          />
+          <PetForm onSuccess={handlePetAdded} onCancel={() => setShowForm(false)} />
         </div>
       ) : isFetchingPets ? (
         <div className="flex justify-center py-20">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-600"></div>
         </div>
       ) : pets.length === 0 ? (
-        <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-12 text-center flex flex-col items-center">
-          <div className="h-16 w-16 bg-green-50 rounded-full flex items-center justify-center mb-6">
-            <PlusCircle className="h-8 w-8 text-green-600" />
+        <div className="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 p-12 text-center flex flex-col items-center">
+          <div className="h-16 w-16 bg-green-50 dark:bg-green-900/30 rounded-full flex items-center justify-center mb-6">
+            <PlusCircle className="h-8 w-8 text-green-600 dark:text-green-400" />
           </div>
-          <h3 className="text-xl font-semibold text-slate-900 mb-2">Add Your First Pet</h3>
-          <p className="text-slate-500 max-w-sm mb-8">
-            Create a profile to get personalized food recommendations and safe-cart warnings based on allergies.
-          </p>
-          <button 
+          <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">{d.addFirstPet}</h3>
+          <p className="text-slate-500 dark:text-slate-400 max-w-sm mb-8">{d.addFirstPetDesc}</p>
+          <button
             onClick={() => setShowForm(true)}
             className="bg-green-600 text-white px-6 py-2.5 rounded-md font-medium hover:bg-green-700 transition-colors"
           >
-            Add Pet Profile
+            {d.addPetProfile}
           </button>
         </div>
       ) : (
